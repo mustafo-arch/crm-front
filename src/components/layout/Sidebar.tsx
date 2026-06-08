@@ -1,52 +1,132 @@
-import { Link, useLocation } from 'react-router-dom';
-import { useAuthStore } from '../../features/auth/store/auth.store';
+import React from 'react';
+import { NavLink } from 'react-router-dom';
 
 export const Sidebar = () => {
-  const { user } = useAuthStore();
-  const location = useLocation();
-
-  // Menyular ro'yxati va ularga ruxsat berilgan rollar
-  const menuItems = [
-    { path: '/dashboard', label: '📊 Dashboard', roles: ['ADMIN', 'MANAGER', 'TEACHER'] },
-    { path: '/attendance', label: '📅 Davomat', roles: ['ADMIN', 'MANAGER', 'TEACHER'] },
-    { path: '/groups', label: '👥 Guruhlar', roles: ['ADMIN', 'MANAGER', 'TEACHER'] },
-    { path: '/students', label: '🎓 Talabalar', roles: ['ADMIN', 'MANAGER'] },
-    { path: '/finance', label: '💰 Moliya', roles: ['ADMIN'] },
-    { path: '/teachers', label: '👨‍🏫 O\'qituvchilar', roles: ['ADMIN'] },
-  ];
-
   return (
-    <div style={styles.sidebar}>
-      <div style={styles.logo}>⚡ TEAM CRM</div>
+    <aside style={styles.sidebar}>
+      {/* LOGO QISMI */}
+      <div style={styles.logoSection}>
+        <h1 style={styles.logoText}>Silicon CRM</h1>
+        <span style={styles.badge}>ADMIN PANEL</span>
+      </div>
+
+      {/* MENYULAR RO'YXATI */}
       <nav style={styles.nav}>
-        {menuItems.map((item) => {
-          // Agar foydalanuvchi roli ushbu menyuga to'g'ri kelmasa, uni ko'rsatmaymiz
-          if (user && !item.roles.includes(user.role)) return null;
+        <NavLink 
+          to="/dashboard" 
+          style={({ isActive }) => isActive ? { ...styles.link, ...styles.activeLink } : styles.link}
+        >
+          📊 Dashboard
+        </NavLink>
 
-          const isActive = location.pathname === item.path;
+        <NavLink 
+          to="/teachers" 
+          style={({ isActive }) => isActive ? { ...styles.link, ...styles.activeLink } : styles.link}
+        >
+          🧑‍🏫 O'qituvchilar
+        </NavLink>
 
-          return (
-            <Link
-              key={item.path}
-              to={item.path}
-              style={{
-                ...styles.link,
-                backgroundColor: isActive ? '#374151' : 'transparent',
-                color: isActive ? '#ffffff' : '#9ca3af',
-              }}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
+        <NavLink 
+          to="/groups" 
+          style={({ isActive }) => isActive ? { ...styles.link, ...styles.activeLink } : styles.link}
+        >
+          👥 Guruhlar
+        </NavLink>
+
+        <NavLink 
+          to="/students" 
+          style={({ isActive }) => isActive ? { ...styles.link, ...styles.activeLink } : styles.link}
+        >
+          🎓 Talabalar
+        </NavLink>
+
+        <NavLink 
+          to="/rooms" 
+          style={({ isActive }) => isActive ? { ...styles.link, ...styles.activeLink } : styles.link}
+        >
+          🏢 Xonalar
+        </NavLink>
+
+        <NavLink 
+          to="/attendance" 
+          style={({ isActive }) => isActive ? { ...styles.link, ...styles.activeLink } : styles.link}
+        >
+          📅 Davomat
+        </NavLink>
+
+        <NavLink 
+          to="/finance" 
+          style={({ isActive }) => isActive ? { ...styles.link, ...styles.activeLink } : styles.link}
+        >
+          💰 Moliya
+        </NavLink>
       </nav>
-    </div>
+    </aside>
   );
 };
 
-const styles = {
-  sidebar: { width: '260px', backgroundColor: '#1f2937', height: '100vh', display: 'flex', flexDirection: 'column' as const, color: '#fff' },
-  logo: { padding: '24px', fontSize: '20px', fontWeight: 'bold', borderBottom: '1px solid #374151', textAlign: 'center' as const, color: '#3b82f6' },
-  nav: { display: 'flex', flexDirection: 'column' as const, gap: '4px', padding: '16px' },
-  link: { padding: '12px 16px', borderRadius: '8px', textDecoration: 'none', fontWeight: 500, transition: 'all 0.2s' },
+// 💅 SIDEBAR DIZAYN STYLES
+const styles: Record<string, React.CSSProperties> = {
+  sidebar: {
+    width: '260px',
+    height: '100vh',
+    backgroundColor: '#0f172a', // To'q ko'k / qora fon (Professional rang)
+    color: '#94a3b8',
+    display: 'flex',
+    flexDirection: 'column',
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    borderRight: '1px solid #1e293b',
+    fontFamily: 'sans-serif'
+  },
+  logoSection: {
+    padding: '24px',
+    borderBottom: '1px solid #1e293b',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px'
+  },
+  logoText: {
+    color: '#f8fafc',
+    fontSize: '20px',
+    fontWeight: 700,
+    margin: 0,
+    letterSpacing: '0.5px'
+  },
+  badge: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#1e293b',
+    color: '#38bdf8',
+    fontSize: '11px',
+    fontWeight: 600,
+    padding: '2px 8px',
+    borderRadius: '4px',
+    letterSpacing: '0.5px'
+  },
+  nav: {
+    padding: '16px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px',
+    flex: 1
+  },
+  link: {
+    display: 'flex',
+    alignItems: 'center',
+    padding: '12px 16px',
+    color: '#94a3b8',
+    textDecoration: 'none',
+    fontSize: '14px',
+    fontWeight: 500,
+    borderRadius: '8px',
+    transition: 'all 0.2s ease'
+  },
+  // Aktiv sahifa uchun dizayn (Sening loyihangdagi ko'k rangga moslandi)
+  activeLink: {
+    backgroundColor: '#2563eb',
+    color: '#ffffff',
+    fontWeight: 600,
+    boxShadow: '0 4px 12px rgba(37, 99, 235, 0.2)'
+  }
 };
